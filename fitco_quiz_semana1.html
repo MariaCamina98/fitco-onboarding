@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen Semana 1 — Fitco Onboarding</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --border: #E2E0D8;
+    --border-strong: #C8C5BB;
+    --text: #1A1916;
+    --text-muted: #7A786E;
+    --text-hint: #ABA9A1;
+    --green-bg: #EAF3E0;
+    --green-text: #2A5C1A;
+    --green-border: #7DB86A;
+    --red-bg: #FCECEA;
+    --red-text: #7A1F1A;
+    --red-border: #D97068;
+    --amber-bg: #FBF3E2;
+    --amber-text: #6B4A0E;
+    --amber-border: #D4A030;
+    --accent: #1A1916;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 2.5rem;
+  }
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  /* Progress */
+  .progress-wrap {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .progress-bar-bg {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .stats {
+    display: flex;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-val {
+    font-size: 18px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+    line-height: 1;
+  }
+  .stat-val.green { color: var(--green-text); }
+  .stat-val.red { color: var(--red-text); }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-hint);
+    margin-top: 2px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* Block title */
+  .bloque-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin: 2rem 0 12px;
+    padding-left: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bloque-title::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  /* Question */
+  .q-block {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .q-block.answered-correct { border-color: var(--green-border); }
+  .q-block.answered-wrong { border-color: var(--red-border); }
+
+  .q-header {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-hint);
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 3px 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+    border: 0.5px solid var(--border);
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, transform 0.08s;
+    line-height: 1.5;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #EEECEA;
+    border-color: var(--border-strong);
+  }
+  .opt-btn:active:not(:disabled) { transform: scale(0.99); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-correct {
+    background: var(--green-bg) !important;
+    border-color: var(--green-border) !important;
+    color: var(--green-text) !important;
+    font-weight: 500;
+  }
+  .opt-wrong {
+    background: var(--red-bg) !important;
+    border-color: var(--red-border) !important;
+    color: var(--red-text) !important;
+  }
+  .opt-reveal {
+    background: var(--green-bg) !important;
+    border-color: var(--green-border) !important;
+    color: var(--green-text) !important;
+    opacity: 0.55;
+  }
+
+  .explanation {
+    display: none;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 12px 14px;
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--border);
+    line-height: 1.65;
+  }
+  .explanation.show { display: block; animation: fadeIn 0.2s ease; }
+  .exp-icon {
+    display: inline-block;
+    margin-right: 6px;
+    font-size: 12px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Results */
+  .results-panel {
+    display: none;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    margin-top: 2rem;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+  }
+  .results-panel.show { display: block; }
+  .results-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 12px;
+  }
+  .results-score {
+    font-size: 64px;
+    font-weight: 300;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .results-denom {
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .results-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .badge-pass { background: var(--green-bg); color: var(--green-text); border: 0.5px solid var(--green-border); }
+  .badge-warn { background: var(--amber-bg); color: var(--amber-text); border: 0.5px solid var(--amber-border); }
+  .badge-fail { background: var(--red-bg); color: var(--red-text); border: 0.5px solid var(--red-border); }
+  .results-msg {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 360px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  .results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .results-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    padding: 6px 10px;
+    border-bottom: 0.5px solid var(--border);
+    font-weight: 400;
+  }
+  .results-table td {
+    padding: 8px 10px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--text-muted);
+    vertical-align: middle;
+  }
+  .results-table td:first-child { color: var(--text); font-weight: 500; }
+  .results-table tr:last-child td { border-bottom: none; }
+  .dot-ok { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green-text); margin-right: 6px; }
+  .dot-err { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red-text); margin-right: 6px; }
+
+  .restart-btn {
+    padding: 10px 24px;
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-strong);
+    background: transparent;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.12s;
+    letter-spacing: 0.01em;
+  }
+  .restart-btn:hover { background: var(--bg); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-hint);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 480px) {
+    .stats { gap: 12px; }
+    .stat-val { font-size: 16px; }
+    .results-score { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-tag">Fitco · Onboarding · Semana 1</div>
+    <h1>¿Qué es Fitco y a quién va dirigido?</h1>
+    <p>15 preguntas. Responde con calma — puedes consultar la biblia cuando quieras. Meta: 12/15 correctas para aprobar.</p>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="prog"></div>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-val" id="stat-resp">0/15</div>
+        <div class="stat-label">resp.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val green" id="stat-ok">0</div>
+        <div class="stat-label">ok</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val red" id="stat-err">0</div>
+        <div class="stat-label">error</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 1 -->
+  <div class="bloque-title">Bloque 1 — ¿Qué hace Fitco?</div>
+
+  <div class="q-block" id="q0">
+    <div class="q-header">
+      <span class="q-num">01</span>
+      <span class="q-text">¿Cuál es el principal problema que resuelve Fitco?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(0,0)">A — Crear contenido de marketing para estudios fitness</button>
+      <button class="opt-btn" onclick="answer(0,1)">B — Centralizar la gestión de reservas, pagos y operación de estudios boutique</button>
+      <button class="opt-btn" onclick="answer(0,2)">C — Ofrecer clases online para gimnasios</button>
+      <button class="opt-btn" onclick="answer(0,3)">D — Conectar instructores freelance con estudios</button>
+    </div>
+    <div class="explanation" id="exp0"><span class="exp-icon">→</span>Fitco centraliza toda la operación del estudio en un solo lugar: reservas, pagos, membresías, web, comunicaciones y reportes. El cliente deja de tener todo disperso.</div>
+  </div>
+
+  <div class="q-block" id="q1">
+    <div class="q-header">
+      <span class="q-num">02</span>
+      <span class="q-text">¿Qué tipo de producto es Fitco?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(1,0)">A — Una app de fitness para los alumnos del estudio</button>
+      <button class="opt-btn" onclick="answer(1,1)">B — Un software de gestión SaaS para dueños de estudios boutique</button>
+      <button class="opt-btn" onclick="answer(1,2)">C — Una franquicia de estudios de yoga y pilates</button>
+      <button class="opt-btn" onclick="answer(1,3)">D — Una plataforma de pagos para Latinoamérica</button>
+    </div>
+    <div class="explanation" id="exp1"><span class="exp-icon">→</span>Fitco es un SaaS: los clientes pagan suscripción mensual para acceder al sistema. El producto está pensado para el dueño o administrador del negocio, no para los alumnos.</div>
+  </div>
+
+  <div class="q-block" id="q2">
+    <div class="q-header">
+      <span class="q-num">03</span>
+      <span class="q-text">¿Cómo opera típicamente un estudio ANTES de llegar a Fitco?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(2,0)">A — Tiene todo digitalizado pero quiere algo más barato</button>
+      <button class="opt-btn" onclick="answer(2,1)">B — Opera manualmente: WhatsApp, Excel, sin control de reservas ni pagos</button>
+      <button class="opt-btn" onclick="answer(2,2)">C — Ya usa otro software pero quiere más funciones de marketing</button>
+      <button class="opt-btn" onclick="answer(2,3)">D — Busca abrir su primer estudio fitness</button>
+    </div>
+    <div class="explanation" id="exp2"><span class="exp-icon">→</span>El cliente típico llega desde el caos: WhatsApp para reservas, Excel para pagos, sin visibilidad del negocio y sin control de cancelaciones ni no-shows.</div>
+  </div>
+
+  <!-- BLOQUE 2 -->
+  <div class="bloque-title">Bloque 2 — ¿A quién va dirigido?</div>
+
+  <div class="q-block" id="q3">
+    <div class="q-header">
+      <span class="q-num">04</span>
+      <span class="q-text">¿Cuáles son los tres segmentos de cliente de Fitco?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(3,0)">A — Starter, Pro, Enterprise</button>
+      <button class="opt-btn" onclick="answer(3,1)">B — Lite/Core, Growth, Enterprise</button>
+      <button class="opt-btn" onclick="answer(3,2)">C — Pequeño, Mediano, Grande</button>
+      <button class="opt-btn" onclick="answer(3,3)">D — Solopreneur, Estudio, Cadena</button>
+    </div>
+    <div class="explanation" id="exp3"><span class="exp-icon">→</span>Lite/Core (solopreneurs y estudios pequeños), Growth (estudios boutique con flujo constante) y Enterprise (multisede, escala avanzada). Growth es el segmento principal hoy.</div>
+  </div>
+
+  <div class="q-block" id="q4">
+    <div class="q-header">
+      <span class="q-num">05</span>
+      <span class="q-text">¿Cuál es el perfil del ICP Growth?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(4,0)">A — Gimnasio grande con más de 10 sedes buscando reportes avanzados</button>
+      <button class="opt-btn" onclick="answer(4,1)">B — Coach independiente que recién empieza a dar clases</button>
+      <button class="opt-btn" onclick="answer(4,2)">C — Estudio boutique con flujo constante que necesita dejar de operar manualmente para crecer</button>
+      <button class="opt-btn" onclick="answer(4,3)">D — Franquicia de fitness buscando software corporativo</button>
+    </div>
+    <div class="explanation" id="exp4"><span class="exp-icon">→</span>El Growth ya tiene alumnos y opera estable, pero sin estructura escalable. Su momento de quiebre: se da cuenta de que no puede crecer si sigue en manual.</div>
+  </div>
+
+  <div class="q-block" id="q5">
+    <div class="q-header">
+      <span class="q-num">06</span>
+      <span class="q-text">¿Qué diferencia a un cliente Growth de uno Enterprise?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(5,0)">A — El Growth está en México y el Enterprise en Perú</button>
+      <button class="opt-btn" onclick="answer(5,1)">B — El Growth tiene más alumnos que el Enterprise</button>
+      <button class="opt-btn" onclick="answer(5,2)">C — El Growth necesita ordenar operación y experiencia; el Enterprise ya tiene eso resuelto y necesita reportes y multisede</button>
+      <button class="opt-btn" onclick="answer(5,3)">D — No hay diferencia real, es solo una cuestión de precio</button>
+    </div>
+    <div class="explanation" id="exp5"><span class="exp-icon">→</span>Es una diferencia de madurez del negocio. El Growth está pasando de emprendedor a manager. El Enterprise ya piensa como empresario: expansión, indicadores, procesos de contratación.</div>
+  </div>
+
+  <div class="q-block" id="q6">
+    <div class="q-header">
+      <span class="q-num">07</span>
+      <span class="q-text">¿Cómo llegan los clientes Enterprise a Fitco?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(6,0)">A — Nos buscan directamente en la web</button>
+      <button class="opt-btn" onclick="answer(6,1)">B — Por ads en redes sociales</button>
+      <button class="opt-btn" onclick="answer(6,2)">C — No nos buscan — los buscamos nosotros via eventos y networking</button>
+      <button class="opt-btn" onclick="answer(6,3)">D — Exclusivamente por referidos de clientes Growth</button>
+    </div>
+    <div class="explanation" id="exp6"><span class="exp-icon">→</span>Enterprise no va a buscar en la web proactivamente. El canal principal es el networking en eventos donde participan estudios top.</div>
+  </div>
+
+  <div class="q-block" id="q7">
+    <div class="q-header">
+      <span class="q-num">08</span>
+      <span class="q-text">Verdadero o falso: Fitco le habla directamente a estudios como Siclo o Commando en CDMX.</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(7,0)">A — Verdadero</button>
+      <button class="opt-btn" onclick="answer(7,1)">B — Falso</button>
+    </div>
+    <div class="explanation" id="exp7"><span class="exp-icon">→</span>Falso. Siclo y Commando son estudios ultra-top y no son nuestro ICP. Son referentes aspiracionales para nuestros clientes — a ellos los miramos, no los llamamos.</div>
+  </div>
+
+  <!-- BLOQUE 3 -->
+  <div class="bloque-title">Bloque 3 — ¿Qué necesidades cubre?</div>
+
+  <div class="q-block" id="q8">
+    <div class="q-header">
+      <span class="q-num">09</span>
+      <span class="q-text">¿Cuál es el dolor principal del ICP Growth?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(8,0)">A — No tiene presupuesto para marketing digital</button>
+      <button class="opt-btn" onclick="answer(8,1)">B — Vive en WhatsApp, gestiona reservas manualmente y no puede dedicarse a crecer</button>
+      <button class="opt-btn" onclick="answer(8,2)">C — No puede pagar los costos de su local</button>
+      <button class="opt-btn" onclick="answer(8,3)">D — No sabe cómo enseñar fitness</button>
+    </div>
+    <div class="explanation" id="exp8"><span class="exp-icon">→</span>El síntoma crítico: no tiene tiempo para marketing, expansión ni estrategia porque está resolviendo operación todo el día. Está atrapado/a en el día a día.</div>
+  </div>
+
+  <div class="q-block" id="q9">
+    <div class="q-header">
+      <span class="q-num">10</span>
+      <span class="q-text">¿Qué integración es especialmente crítica para estudios Growth en México?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(9,0)">A — Integración con Google Ads</button>
+      <button class="opt-btn" onclick="answer(9,1)">B — Integración bidireccional con Wellhub y TotalPass</button>
+      <button class="opt-btn" onclick="answer(9,2)">C — Integración con Zoom para clases online</button>
+      <button class="opt-btn" onclick="answer(9,3)">D — Integración con Spotify para música de clases</button>
+    </div>
+    <div class="explanation" id="exp9"><span class="exp-icon">→</span>Wellhub y TotalPass son agregadores muy usados en México. La integración bidireccional de Fitco sincroniza el check-in automáticamente — el estudio no tiene que hacer nada manual.</div>
+  </div>
+
+  <div class="q-block" id="q10">
+    <div class="q-header">
+      <span class="q-num">11</span>
+      <span class="q-text">¿Cuál de estas frases SÍ funciona para hablarle al ICP Growth?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(10,0)">A — "Escala tu negocio rápidamente"</button>
+      <button class="opt-btn" onclick="answer(10,1)">B — "Optimiza tus KPIs y métricas"</button>
+      <button class="opt-btn" onclick="answer(10,2)">C — "Deja de vivir en el chat. Automatiza tus reservas."</button>
+      <button class="opt-btn" onclick="answer(10,3)">D — "El mejor software del mercado"</button>
+    </div>
+    <div class="explanation" id="exp10"><span class="exp-icon">→</span>El Growth responde a lenguaje que conecta con su dolor real: el caos operativo. "Escalar" o "KPIs" no lo mueven — siente que todavía no está en esa etapa.</div>
+  </div>
+
+  <div class="q-block" id="q11">
+    <div class="q-header">
+      <span class="q-num">12</span>
+      <span class="q-text">¿Qué funcionalidad valora el Growth pero NO es la razón por la que compra Fitco?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(11,0)">A — Gestión de reservas y clases</button>
+      <button class="opt-btn" onclick="answer(11,1)">B — Reglas de cancelación y no-show fee</button>
+      <button class="opt-btn" onclick="answer(11,2)">C — Reportes avanzados y dashboards financieros</button>
+      <button class="opt-btn" onclick="answer(11,3)">D — Integración bidireccional con Wellhub</button>
+    </div>
+    <div class="explanation" id="exp11"><span class="exp-icon">→</span>Los reportes le importan al Growth, pero no son su motivación de compra. Compra para ordenar la operación. Los reportes son algo que descubre y valora después.</div>
+  </div>
+
+  <!-- BLOQUE 4 -->
+  <div class="bloque-title">Bloque 4 — Anti-ICP y contexto de mercado</div>
+
+  <div class="q-block" id="q12">
+    <div class="q-header">
+      <span class="q-num">13</span>
+      <span class="q-text">¿A cuál de estos perfiles Fitco NO le habla activamente?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(12,0)">A — Estudio boutique de pilates en Monterrey con 2 sedes</button>
+      <button class="opt-btn" onclick="answer(12,1)">B — Orange Theory (franquicia internacional)</button>
+      <button class="opt-btn" onclick="answer(12,2)">C — Estudio nuevo de barre que recién abrió</button>
+      <button class="opt-btn" onclick="answer(12,3)">D — Estudio de yoga con 150 alumnos activos en Lima</button>
+    </div>
+    <div class="explanation" id="exp12"><span class="exp-icon">→</span>Las franquicias tienen estructuras corporativas propias y no son nuestro ICP. No les hablamos a ellas.</div>
+  </div>
+
+  <div class="q-block" id="q13">
+    <div class="q-header">
+      <span class="q-num">14</span>
+      <span class="q-text">Verdadero o falso: Al ICP Lite/Core le interesa mucho ver reportes y métricas desde el inicio.</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(13,0)">A — Verdadero</button>
+      <button class="opt-btn" onclick="answer(13,1)">B — Falso</button>
+    </div>
+    <div class="explanation" id="exp13"><span class="exp-icon">→</span>Falso. Al Lite/Core lo que le interesa es sobrevivir la operación diaria. Los reportes y la data lo estresan — no está en esa etapa. Hay que hablarle a lo que duele, no a lo que todavía no necesita.</div>
+  </div>
+
+  <div class="q-block" id="q14">
+    <div class="q-header">
+      <span class="q-num">15</span>
+      <span class="q-text">¿En qué mercado Fitco debe posicionarse fuerte frente a Agenda Pro?</span>
+    </div>
+    <div class="options">
+      <button class="opt-btn" onclick="answer(14,0)">A — Lima, Perú</button>
+      <button class="opt-btn" onclick="answer(14,1)">B — Bogotá, Colombia</button>
+      <button class="opt-btn" onclick="answer(14,2)">C — Santiago, Chile</button>
+      <button class="opt-btn" onclick="answer(14,3)">D — Buenos Aires, Argentina</button>
+    </div>
+    <div class="explanation" id="exp14"><span class="exp-icon">→</span>En Chile, Agenda Pro está muy fuerte y es el referente local. Fitco tiene que posicionarse claramente ahí para entrar bien al mercado chileno.</div>
+  </div>
+
+  <!-- Results -->
+  <div class="results-panel" id="results">
+    <div class="results-eyebrow">Resultado final</div>
+    <div class="results-score" id="res-score">—</div>
+    <div class="results-denom">de 15 preguntas correctas</div>
+    <div id="res-badge"></div>
+    <p class="results-msg" id="res-msg"></p>
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th>Bloque</th>
+          <th>Preguntas</th>
+          <th>Correctas</th>
+        </tr>
+      </thead>
+      <tbody id="res-rows"></tbody>
+    </table>
+    <button class="restart-btn" onclick="restart()">Reintentar examen</button>
+  </div>
+
+  <div class="footer">Fitco · Onboarding · Semana 1 de 4</div>
+</div>
+
+<script>
+const correct = [1,1,1,1,2,2,2,1,1,1,2,2,1,1,2];
+const bloques = [
+  { name: 'Bloque 1 — ¿Qué hace Fitco?', qs: [0,1,2] },
+  { name: 'Bloque 2 — ¿A quién va dirigido?', qs: [3,4,5,6,7] },
+  { name: 'Bloque 3 — ¿Qué necesidades cubre?', qs: [8,9,10,11] },
+  { name: 'Bloque 4 — Anti-ICP y mercado', qs: [12,13,14] },
+];
+let answered = new Array(15).fill(false);
+let scores = new Array(15).fill(null);
+
+function answer(q, chosen) {
+  if (answered[q]) return;
+  answered[q] = true;
+  const isCorrect = chosen === correct[q];
+  scores[q] = isCorrect ? 1 : 0;
+
+  const block = document.getElementById('q' + q);
+  block.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  const btns = block.querySelectorAll('.opt-btn');
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === correct[q] && i === chosen) b.classList.add('opt-correct');
+    else if (i === chosen && !isCorrect) b.classList.add('opt-wrong');
+    else if (i === correct[q]) b.classList.add('opt-reveal');
+  });
+
+  const exp = document.getElementById('exp' + q);
+  exp.classList.add('show');
+
+  updateStats();
+  if (answered.every(Boolean)) showResults();
+}
+
+function updateStats() {
+  const total = answered.filter(Boolean).length;
+  const ok = scores.filter(s => s === 1).length;
+  const err = scores.filter(s => s === 0).length;
+  document.getElementById('stat-resp').textContent = total + '/15';
+  document.getElementById('stat-ok').textContent = ok;
+  document.getElementById('stat-err').textContent = err;
+  document.getElementById('prog').style.width = Math.round((total / 15) * 100) + '%';
+}
+
+function showResults() {
+  const ok = scores.filter(s => s === 1).length;
+  const panel = document.getElementById('results');
+  panel.classList.add('show');
+  document.getElementById('res-score').textContent = ok;
+
+  let badge, msg;
+  if (ok >= 12) {
+    badge = '<span class="results-badge badge-pass">Semana 1 aprobada</span>';
+    msg = 'Excelente. Tienes una comprensión sólida de qué es Fitco, a quién le sirve y por qué lo compran. Puedes avanzar a la Semana 2.';
+  } else if (ok >= 9) {
+    badge = '<span class="results-badge badge-warn">Casi — repasa y reintenta</span>';
+    msg = 'Buen intento. Vuelve a la biblia en los bloques donde fallaste y reintenta cuando estés listo/a.';
+  } else {
+    badge = '<span class="results-badge badge-fail">Vuelve a la biblia antes de continuar</span>';
+    msg = 'Sin apuro — vuelve a leer la biblia completa. El objetivo es entender, no memorizar.';
+  }
+  document.getElementById('res-badge').innerHTML = badge;
+  document.getElementById('res-msg').textContent = msg;
+
+  const tbody = document.getElementById('res-rows');
+  tbody.innerHTML = '';
+  bloques.forEach(b => {
+    const bOk = b.qs.filter(i => scores[i] === 1).length;
+    const dot = bOk === b.qs.length ? 'dot-ok' : 'dot-err';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${b.name}</td><td>${b.qs.length}</td><td><span class="${dot}"></span>${bOk}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+function restart() {
+  answered = new Array(15).fill(false);
+  scores = new Array(15).fill(null);
+  for (let q = 0; q < 15; q++) {
+    const block = document.getElementById('q' + q);
+    block.classList.remove('answered-correct', 'answered-wrong');
+    block.querySelectorAll('.opt-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('opt-correct', 'opt-wrong', 'opt-reveal');
+    });
+    const exp = document.getElementById('exp' + q);
+    exp.classList.remove('show');
+  }
+  document.getElementById('results').classList.remove('show');
+  updateStats();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
